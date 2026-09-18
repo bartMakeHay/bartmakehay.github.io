@@ -105,6 +105,11 @@ const latestNum = Number(latest.split('-W')[1]);
 		const dotsHtml = (w) =>
 			'<span class="dots" aria-hidden="true">' + [1, 2, 3].map((i) => '<i class="' + (i <= w ? 'on' : '') + '"></i>').join('') + '</span>';
 		const weekNum = (key) => Number(key.split('-W')[1]);
+		function trackWeek(key) {
+			if (window.goatcounter && window.goatcounter.count) {
+				window.goatcounter.count({ path: 'week-nav/' + key, title: 'Week ' + weekNum(key), event: true });
+			}
+		}
 		const timesLabel = (w, key) => (w === 1 ? 'surfaced once' : 'surfaced ' + w + '×') + ' in week ' + weekNum(key);
 		const weekTopics = (key) =>
 			Object.entries(weeks[key])
@@ -259,7 +264,7 @@ const latestNum = Number(latest.split('-W')[1]);
 					i.pick = !i.pick;
 					if (i.pick) { const m = mondayFromKey(i.week); i.cal = { y: m.getFullYear(), m: m.getMonth() }; }
 					render(i);
-				} else if (act === 'latest') { i.week = LATEST; i.pick = false; resetWeekState(i); render(i); }
+				} else if (act === 'latest') { i.week = LATEST; i.pick = false; resetWeekState(i); trackWeek(i.week); render(i); }
 				else if (act === 'cal-prev') {
 					const n = monthIdx(i.cal.y, i.cal.m) - 1;
 					if (n >= MIN_MONTH) { i.cal = { y: Math.floor(n / 12), m: n % 12 }; render(i); }
@@ -269,16 +274,19 @@ const latestNum = Number(latest.split('-W')[1]);
 				} else if (act === 'cal-latest') {
 					const m = mondayFromKey(LATEST);
 					i.cal = { y: m.getFullYear(), m: m.getMonth() };
-					i.week = LATEST; resetWeekState(i); render(i);
+					i.week = LATEST; resetWeekState(i); trackWeek(i.week); render(i);
 				} else if (act === 'week') {
+					const prevWeek = i.week;
 					i.week = b.dataset.week; i.pick = false; resetWeekState(i);
 					if (!available(i, FORMS[i.idx]) && i.mode === 'choose') i.idx = FORMS.findIndex((f) => f.id === 'lenses');
+					if (i.week !== prevWeek) trackWeek(i.week);
 					render(i);
 				} else if (act === 'week-prev' || act === 'week-next') {
 					const idx = WEEK_KEYS.indexOf(i.week) + (act === 'week-prev' ? -1 : 1);
 					if (idx < 0 || idx >= WEEK_KEYS.length) return;
 					i.week = WEEK_KEYS[idx]; i.pick = false; resetWeekState(i);
 					if (!available(i, FORMS[i.idx]) && i.mode === 'choose') i.idx = FORMS.findIndex((f) => f.id === 'lenses');
+					trackWeek(i.week);
 					render(i);
 				}
 			};
@@ -616,6 +624,9 @@ const latestNum = Number(latest.split('-W')[1]);
 					return;
 				}
 				i.lens = b.dataset.ls;
+				if (window.goatcounter && window.goatcounter.count) {
+					window.goatcounter.count({ path: 'lens-select/' + i.lens, title: lenses[i.lens].label, event: true });
+				}
 				paint();
 			};
 		}

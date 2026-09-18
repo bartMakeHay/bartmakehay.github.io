@@ -92,6 +92,9 @@ const topicsJson = JSON.stringify(topicsData).replace(/</g, '\\u003c');
 		function open(id, week) {
 			const t = topics[id];
 			if (!t) return;
+			if (window.goatcounter && window.goatcounter.count) {
+				window.goatcounter.count({ path: 'teaser-open/' + id, title: t.title, event: true });
+			}
 			current = id;
 			currentWeek = (week && weeks[week] && weeks[week][id]) ? week : latestWeekOf(id);
 			const w = weeks[currentWeek][id] || 1;

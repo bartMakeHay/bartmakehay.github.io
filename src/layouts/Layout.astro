@@ -44,6 +44,9 @@ const ogImage = new URL(SITE_OG_IMAGE, Astro.site);
 		<meta name="twitter:image" content={ogImage} />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
+		{import.meta.env.PROD && (
+			<script data-goatcounter="https://bartmakehay.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+		)}
 	</head>
 	<body class="min-h-screen flex flex-col bg-paper text-ink font-sans antialiased">
 		<header class="mx-auto w-full max-w-2xl flex items-baseline justify-between border-b border-border px-4 py-6">
