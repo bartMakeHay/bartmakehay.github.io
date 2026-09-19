@@ -89,7 +89,7 @@
     "code"
    ],
    "x": 613,
-   "y": 285
+   "y": 343
   },
   {
    "id": "calm",
@@ -103,7 +103,7 @@
     "ledger",
     "4dx"
    ],
-   "x": 486,
+   "x": 594,
    "y": 221
   },
   {
@@ -118,7 +118,7 @@
     "distill",
     "eventing"
    ],
-   "x": 614,
+   "x": 506,
    "y": 220
   },
   {
@@ -133,8 +133,8 @@
     "agents",
     "archimate"
    ],
-   "x": 589,
-   "y": 335
+   "x": 481,
+   "y": 393
   },
   {
    "id": "code",
@@ -197,6 +197,22 @@
    "y": 52
   },
   {
+   "id": "dya",
+   "title": "Working without architecture is a named scenario, not a shortcut",
+   "lens": "arch",
+   "hook": "Deviate if you must, but with a document, three signatures and a repair date.",
+   "what": "DYA, Sogeti's Dutch architecture method ([recent whitepaper](https://labs.sogeti.com/architecture-in-this-new-world-we-live-in-a-dya-whitepaper-by-sogeti/)), names three development scenarios: anticipatory work under architecture as the default, and defensive or offensive work without it. The hinge is a management letter stating what is sacrificed in money, functionality and quality, with a bounded lifetime and a parallel repair track, signed by sponsor, architecture owner and project manager. The decision belongs where money is decided.",
+   "how": "I revisited the method when not every initiative could get the same architectural treatment. Two lessons stuck. The term itself lands on teams as a disqualification, so I use it upward and talk about temporary versus durable downward. And DYA's building permit gates conformance, while my own steering deliberately has no gate on readiness; both hold, as long as nobody imports one as the other.",
+   "post": "\"\"",
+   "related": [
+    "4dx",
+    "agents",
+    "archimate"
+   ],
+   "x": 499,
+   "y": 453
+  },
+  {
    "id": "eventing",
    "title": "Change data capture vs a publication gateway",
    "lens": "arch",
@@ -210,6 +226,22 @@
    ],
    "x": 501,
    "y": 104
+  },
+  {
+   "id": "executeprepare",
+   "title": "From preparing to executing",
+   "lens": "ai",
+   "hook": "A follow-up note used to end with 'the human takes over'; now it ends on the wiki, and the attention moved with it.",
+   "what": "For a long time my vault prepared knowledge work and handed it to a person with a clipboard. Once the assistant can execute against the shared wiki, the interesting question changes: not whether it may write, but where the human judgement now lives. In my case it lives in the checklist that precedes the run, and mostly in the corrections, not in the approvals.",
+   "how": "Twenty-one changes went through in one afternoon. The two that mattered were both notes next to a 'do not', and together they carried more information than the eighteen approvals. One of them exposed a link between items the checklist treated as independent. The revert covers the mechanism, not the judgement: a wrong decision on a governance page is remembered before anyone thinks of undoing it.",
+   "post": "\"\"",
+   "related": [
+    "4dx",
+    "agents",
+    "archimate"
+   ],
+   "x": 274,
+   "y": 515
   },
   {
    "id": "flow",
@@ -242,6 +274,22 @@
    "y": 56
   },
   {
+   "id": "htmlview",
+   "title": "HTML may show, markdown must carry",
+   "lens": "ai",
+   "hook": "A generated view is allowed to be prettier than the source, never to know more than it.",
+   "what": "Generated HTML views make notes filterable, sortable and pleasant to read, and an assistant produces one in minutes. The danger is that a generator fills gaps with invention: a scoring system nobody defined, a statistic the source does not support. The rule is simple. Markdown carries the facts, HTML only shows them, and every claim in the view traces back to the note.",
+   "how": "So far I have generated comparison matrices with live weights, filterable data explorers, architecture diagrams, timeline roadmaps, testing checklists, a brainstorm grid and filterable work-item trees, each embedded above its source note. The payoff shows when I share them: colleagues explore a matrix or a tree instead of reading my prose, and the visual form earns the attention the markdown alone never gets.",
+   "post": "\"\"",
+   "related": [
+    "agents",
+    "archimate",
+    "archsync"
+   ],
+   "x": 378,
+   "y": 396
+  },
+  {
    "id": "hygiene",
    "title": "Vault hygiene you can measure",
    "lens": "wow",
@@ -268,8 +316,8 @@
     "framing",
     "timesheet"
    ],
-   "x": 69,
-   "y": 285
+   "x": 177,
+   "y": 227
   },
   {
    "id": "ledger",
@@ -311,8 +359,8 @@
    "post": "beyond-the-chatbot",
    "related": [
     "archimate",
-    "ledger",
-    "4dx"
+    "4dx",
+    "agents"
    ],
    "x": 374,
    "y": 107
@@ -329,8 +377,8 @@
     "agents",
     "archimate"
    ],
-   "x": 491,
-   "y": 402
+   "x": 599,
+   "y": 286
   },
   {
    "id": "modelgate",
@@ -346,6 +394,22 @@
    ],
    "x": 383,
    "y": 337
+  },
+  {
+   "id": "morningreview",
+   "title": "The first ten minutes of the day belong to the list",
+   "lens": "wow",
+   "hook": "Start the working day by reviewing the day's actions, not with the first piece of work that shouts.",
+   "what": "Self-imposed backlog crowds out the review of the day's actions, which lowers clarity on priorities, which lets more slip, which grows tomorrow's backlog. It is a reinforcing loop, and content work is its fuel. The intervention is small and structural: the first ten minutes of the working day are reserved for reading the action list itself, before any other work gets planned into them.",
+   "how": "I traced the loop with the assistant, then wrote the rule into the playbooks that prepare my day and week, so the slot appears by default. On the first run the review ran longer than planned and the first task shrank to make room. The durable principle lives in a reference note; the two-week experiment testing it, with pre-booked focus blocks, lives in a project.",
+   "post": "\"\"",
+   "related": [
+    "4dx",
+    "agents",
+    "archimate"
+   ],
+   "x": 179,
+   "y": 457
   },
   {
    "id": "nfr",
@@ -374,8 +438,8 @@
     "distill",
     "eventing"
    ],
-   "x": 51,
-   "y": 395
+   "x": 159,
+   "y": 337
   },
   {
    "id": "openspec",
@@ -390,7 +454,7 @@
     "distill"
    ],
    "x": 277,
-   "y": 217
+   "y": 275
   },
   {
    "id": "outline",
@@ -435,7 +499,7 @@
     "distill"
    ],
    "x": 387,
-   "y": 229
+   "y": 287
   },
   {
    "id": "pkmeval",
@@ -483,6 +547,22 @@
    "y": 395
   },
   {
+   "id": "privacygate",
+   "title": "Privacy by design as one criterion on one sheet",
+   "lens": "arch",
+   "hook": "One gate question on planning day, the full sheet at sprint intake, and the cheapest questions are the dangerous ones.",
+   "what": "Privacy by design fails when it becomes a register nobody fills. The alternative is one extra Definition of Ready criterion, in the same family as the other non-functional ones, backed by a single layered sheet: four gate questions, five criteria, two reading paths. The product owner answers data minimisation and purpose; the solution architect, who sees what flows, contradicts. Disagreement goes on the sheet.",
+   "how": "Running two old features and the privacy officer's requirements through the sheet changed it: derived environments such as backups and logging became a fifth criterion. Sharper: the three gate questions rest on terms nobody had defined, and a wrong 'no' there produces not a blockage but a closed, signed file. Until the definitions exist, the gate falls back to 'when unsure, yes'.",
+   "post": "\"\"",
+   "related": [
+    "4dx",
+    "agents",
+    "archimate"
+   ],
+   "x": 612,
+   "y": 456
+  },
+  {
    "id": "sessionlog",
    "title": "Logging every AI session in the daily note",
    "lens": "ai",
@@ -495,7 +575,39 @@
     "distill"
    ],
    "x": 265,
-   "y": 276
+   "y": 218
+  },
+  {
+   "id": "sharefolder",
+   "title": "Sharing a vault folder with colleagues",
+   "lens": "wow",
+   "hook": "Sharing outside the vault is translation: self-carrying links, a format the receiver uses, and source references they can check.",
+   "what": "A project folder that lives in a knowledge vault does not travel well. Every link to a note outside the folder dies, link syntax renders as noise outside the notes app, and a zip of markdown is not how colleagues work. Sharing it means translating: make references self-carrying, pick the receiver's format, and give external sources short identifiers so every statement stays traceable.",
+   "how": "I first made the folder stand alone, rewriting cross-links as document name, description and section, and embeds as plain images. Then I built one spreadsheet anyway, with validation bound to named ranges so a copied sheet keeps its dropdowns, free text normalised to choices, and a traceability tab where the weak links stay visible instead of disappearing into prose.",
+   "post": "\"\"",
+   "related": [
+    "4dx",
+    "agents",
+    "archimate"
+   ],
+   "x": 155,
+   "y": 512
+  },
+  {
+   "id": "skillevals",
+   "title": "An eval suite for a skill, mined from real bookings",
+   "lens": "ai",
+   "hook": "Eight scenarios test the skill; the coverage script tells you which real cases the scenarios never touch.",
+   "what": "A skill that books time or classifies work makes small judgement calls hundreds of times. Without tests, drift shows up only when a number looks wrong. An [eval suite](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) gives the skill deterministic scenarios and a grader; a coverage script then mines confirmed real cases and reports which combinations no scenario covers. That second half points at the gaps you did not think of.",
+   "how": "My booking skill got eight scenarios and a grading script, run twice, once through the real wrapper, which closed a gap the first run had missed. The coverage script walked five hundred confirmed bookings over two months and named one untested combination as the biggest hole. A weekly trigger now reports the gaps. Writing the scenarios that close them stays my job.",
+   "post": "\"\"",
+   "related": [
+    "4dx",
+    "agents",
+    "archimate"
+   ],
+   "x": 382,
+   "y": 450
   },
   {
    "id": "skillroute",
@@ -510,7 +622,7 @@
     "eventing"
    ],
    "x": 371,
-   "y": 279
+   "y": 221
   },
   {
    "id": "slice",
@@ -524,8 +636,8 @@
     "agents",
     "archimate"
    ],
-   "x": 165,
-   "y": 450
+   "x": 57,
+   "y": 508
   },
   {
    "id": "systems",
@@ -585,8 +697,8 @@
     "archimate",
     "eventing"
    ],
-   "x": 167,
-   "y": 341
+   "x": 59,
+   "y": 399
   },
   {
    "id": "timesheet",
@@ -626,9 +738,9 @@
    "what": "Weekly routines are calendar-bound but used to wait for me to type them. A scheduled trigger can start them, yet it runs somewhere without my open notes app, its live index or its command line, while a local scheduler ties the work to one laptop. The clean split: the trigger produces a read-only report and ends with a recommendation; a human types the skill that writes.",
    "how": "Three test runs (open the week, close the week, a risk path with a refresh) produced zero vault mutations and zero permission prompts, and found the gaps that matter: two calendars with the same name, a week note in another month's folder, a git status made unreliable by the quarter-hourly safety net. The same principle already governed my automatic session log: it records what ran, it never edits what I wrote.",
    "related": [
-    "4dx",
     "agents",
-    "distill"
+    "distill",
+    "4dx"
    ],
    "x": 270,
    "y": 161
@@ -645,7 +757,7 @@
     "archimate",
     "distill"
    ],
-   "x": 164,
+   "x": 56,
    "y": 277
   },
   {
@@ -661,7 +773,23 @@
     "distill"
    ],
    "x": 171,
-   "y": 218
+   "y": 276
+  },
+  {
+   "id": "writeaudit",
+   "title": "Every external write leaves a trail first",
+   "lens": "ai",
+   "hook": "The assistant may write to the tracker and the wiki, but only after the log holds the before-state and a way back.",
+   "what": "Letting an AI assistant write into shared systems such as a work tracker or a team wiki is where the productivity is, and the risk. The protection is not a human approving every field. It is a write path that logs the previous value first, fails closed when it cannot log, and can undo each step on its own.",
+   "how": "My write path started on the work tracker: an audit log per run, a guard hook that blocks any write bypassing the log, one revert per step. Weeks later the same chain reached the wiki, with a pre-image and a version check. The one bug hit after a successful write: a crash on an empty response. Failing closed was cheap; failing readably was hard.",
+   "post": "\"\"",
+   "related": [
+    "agents",
+    "archimate",
+    "archsync"
+   ],
+   "x": 283,
+   "y": 461
   }
  ],
  "weeks": {
@@ -974,6 +1102,48 @@
    "outline": 1,
    "para": 1,
    "systems": 1
+  },
+  "2026-W38": {
+   "agents": 3,
+   "archimate": 3,
+   "archsync": 3,
+   "distill": 3,
+   "htmlview": 3,
+   "journal": 3,
+   "triggers": 3,
+   "writeaudit": 3,
+   "4dx": 2,
+   "code": 2,
+   "commitgate": 2,
+   "dya": 2,
+   "eventing": 2,
+   "framing": 2,
+   "hygiene": 2,
+   "memory": 2,
+   "metamodel": 2,
+   "morningreview": 2,
+   "para": 2,
+   "playbooks": 2,
+   "privacygate": 2,
+   "sessionlog": 2,
+   "skillevals": 2,
+   "skillroute": 2,
+   "systems": 2,
+   "tasks": 2,
+   "timesheet": 2,
+   "toolchoice": 2,
+   "vaultgit": 2,
+   "capabilities": 1,
+   "certainty": 1,
+   "customgov": 1,
+   "executeprepare": 1,
+   "flow": 1,
+   "ledger": 1,
+   "nfr": 1,
+   "objtree": 1,
+   "outline": 1,
+   "sharefolder": 1,
+   "testdata": 1
   }
  }
 }
