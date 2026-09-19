@@ -9,7 +9,8 @@
  *
  * Forms: Shuffle (default) · Map · Deck · Lenses, in a fixed carousel.
  * The chosen form is remembered in this browser under `bmh.explorer.view`.
- * Weeks with more than `mapMax` topics drop the Map form; Lenses takes its place.
+ * The Map renders every week: at most `mapMax` dots (the topics that surfaced most), of which only LABEL_MAX carry a label;
+ * the other dots reveal their title on hover. Fill pattern encodes the lens, green marks a topic that is new that week.
  * Without JavaScript the latest week renders as a plain list of topics.
  */
 import topicsData from '../data/topics.json';
@@ -45,6 +46,12 @@ const latestNum = Number(latest.split('-W')[1]);
 
 		/* the island sits in TeaserDialog, rendered just above this script */
 		const { topics, lenses, weeks, mapMax } = JSON.parse(document.getElementById('topics-data').textContent);
+		/* Map: at most mapMax dots and LABEL_MAX labels, both taken from the topics that surfaced most that week
+		   (weight, then new-this-week, then title). */
+		const LABEL_MAX = 10;
+		/* A topic is new in a week when that week is the first it surfaced in; every form marks it in subtle green. */
+		const isNewIn = (t, week) => !WEEK_KEYS.some((k) => k < week && weeks[k][t.id]);
+		const newTag = (t, week) => (isNewIn(t, week) ? '<span class="t-new">new</span>' : '');
 		const byId = Object.fromEntries(topics.map((t) => [t.id, t]));
 		const WEEK_KEYS = Object.keys(weeks).sort();
 		const LATEST = WEEK_KEYS[WEEK_KEYS.length - 1];
@@ -175,9 +182,9 @@ const latestNum = Number(latest.split('-W')[1]);
 			if (!list.some((t) => t.lens === i.lens)) i.lens = list[0].lens;
 		}
 
-		/* A week with too many topics has no readable map; the carousel skips that form. */
-		const mapOff = (i) => i.topics.length > mapMax;
-		const available = (i, f) => !(mapOff(i) && f.id === 'map');
+		/* Every form is available every week: a busy week keeps its map and just shows and labels fewer dots (see renderMap). */
+		const mapOff = () => false;
+		const available = () => true;
 		function step(i, dir) {
 			let n = i.idx;
 			for (let k = 0; k < FORMS.length; k++) {
@@ -349,7 +356,7 @@ const latestNum = Number(latest.split('-W')[1]);
 				s.seen.add(t.id);
 				panel.innerHTML =
 					'<div class="sh"><button class="sh-arrow" data-sh="go" aria-label="Shuffle to another topic">' + CHEV_L + '</button>' +
-					'<button class="sh-card" data-topic="' + t.id + '" data-week="' + i.week + '"><span class="t-eyebrow">' + lenses[t.lens].label + '</span>' +
+					'<button class="sh-card' + (isNewIn(t, i.week) ? ' is-new' : '') + '" data-topic="' + t.id + '" data-week="' + i.week + '"><span class="t-eyebrow">' + lenses[t.lens].label + newTag(t, i.week) + '</span>' +
 					'<span class="t-title">' + esc(t.title) + '</span><span class="t-hook">' + md(t.hook) + '</span>' +
 					'<span class="t-cta"><span>' + dotsHtml(t.w) + ' ' + timesLabel(t.w, i.week) + '</span><span>Open teaser →</span></span></button>' +
 					'<button class="sh-arrow" data-sh="go" aria-label="Shuffle to another topic">' + CHEV_R + '</button></div>' +
@@ -480,13 +487,37 @@ const latestNum = Number(latest.split('-W')[1]);
 		/* ---- form 2: map ---- */
 		function renderMap(panel, i) {
 			const NS = 'http://www.w3.org/2000/svg';
-			const list = i.topics;
+			const isNew = (t) => isNewIn(t, i.week);
+			const ranked = i.topics.slice().sort((a, b) => (b.w - a.w) || (isNew(b) - isNew(a)) || a.title.localeCompare(b.title));
+			const list = ranked.slice(0, mapMax);
+			const capped = list.length < i.topics.length;
 			const present = new Set(list.map((t) => t.id));
+			/* no hover on a touch screen: an unlabelled dot needs one tap for its title, a second to open */
+			const touch = window.matchMedia('(hover: none)').matches;
 			const W = 660, H = 540;
 			panel.innerHTML =
 				'<svg class="sky" viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="Topic map"></svg>' +
-				'<p class="sky-hint">Bigger dots surfaced more often in week ' + weekNum(i.week) + '. Each topic is linked to the three topics it has most often shown up alongside, across all weeks. Hover for neighbours, click to read.</p>';
+				'<p class="sky-hint">' +
+				(capped ? 'The ' + list.length + ' of ' + i.topics.length + ' topics that surfaced most in week ' + weekNum(i.week) + '; the rest are in Deck and Lenses. ' : '') +
+				(list.length > LABEL_MAX ? 'Labels for the ' + LABEL_MAX + ' busiest; ' + (touch ? 'tap another dot once for its title, again to open it. ' : 'hover the other dots for their title. ') : '') +
+				'Bigger dots surfaced more often. Lines link topics that often show up together, across all weeks. Click to read.</p>' +
+				'<p class="sky-legend">' +
+				Object.entries(lenses).map(([k, v]) => '<span><i class="lg lg--' + k + '"></i>' + v.label + '</span>').join('') +
+				'<span><i class="lg lg--new"></i>new in week ' + weekNum(i.week) + '</span></p>';
 			const svg = panel.querySelector('svg');
+			const pat = (id, ink, bg, shape) =>
+				'<pattern id="' + id + '" width="4" height="4" patternUnits="userSpaceOnUse"' + (shape === 'hatch' ? ' patternTransform="rotate(45)"' : '') + '>' +
+				'<rect width="4" height="4" class="' + bg + '"/>' +
+				(shape === 'hatch' ? '<line x1="0" y1="0" x2="0" y2="4" class="' + ink + '"/>' : '<circle cx="2" cy="2" r="0.9" class="' + ink + '"/>') +
+				'</pattern>';
+			svg.innerHTML =
+				'<defs>' +
+				pat('sky-hatch', 'pat-ink', 'pat-bg', 'hatch') + pat('sky-dots', 'pat-ink', 'pat-bg', 'dots') +
+				pat('sky-hatch-new', 'pat-ink pat-ink--new', 'pat-bg pat-bg--new', 'hatch') + pat('sky-dots-new', 'pat-ink pat-ink--new', 'pat-bg pat-bg--new', 'dots') +
+				'</defs>';
+			const labelled = new Set(ranked.slice(0, LABEL_MAX).map((t) => t.id));
+			const rankOf = new Map(ranked.map((t, n) => [t.id, n]));
+			const LABEL_MAX_NARROW = 8; // a phone-wide map only labels the very top; the rest show on tap
 			const edgeList = [], doneE = new Set();
 			list.forEach((t) =>
 				(t.related || []).forEach((r) => {
@@ -521,6 +552,10 @@ const latestNum = Number(latest.split('-W')[1]);
 				const tx = document.createElementNS(NS, 'text');
 				tx.setAttribute('x', x); tx.setAttribute('y', cy + r + 14);
 				tx.textContent = t.title;
+				if (!labelled.has(t.id)) g.classList.add('node--quiet');
+				if (rankOf.get(t.id) < LABEL_MAX_NARROW) g.classList.add('node--top');
+				g.dataset.lens = t.lens;
+				if (isNew(t)) g.dataset.new = 'true';
 				g.appendChild(c); g.appendChild(ring); g.appendChild(tx);
 				svg.appendChild(g);
 				nodes[t.id] = g;
@@ -541,8 +576,20 @@ const latestNum = Number(latest.split('-W')[1]);
 				g.addEventListener('keydown', (e) => {
 					if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
 				});
+				g.addEventListener('click', (e) => {
+					if (!touch || g.dataset.armed === '1' || getComputedStyle(tx).opacity !== '0') return;
+					e.preventDefault(); e.stopPropagation();
+					Object.values(nodes).forEach((n) => { n.classList.remove('is-active', 'is-near'); delete n.dataset.armed; });
+					on(); g.dataset.armed = '1';
+				});
 				g.dataset.topic = t.id;
 				g.dataset.week = i.week;
+			});
+			if (touch) svg.addEventListener('click', (e) => {
+				if (e.target.closest('.node')) return;
+				svg.classList.remove('has-focus');
+				Object.values(nodes).forEach((n) => { n.classList.remove('is-active', 'is-near'); delete n.dataset.armed; });
+				edges.forEach((l) => l.classList.remove('is-lit'));
 			});
 		}
 
@@ -565,11 +612,12 @@ const latestNum = Number(latest.split('-W')[1]);
 			const paint = () => {
 				if (d.cur) {
 					const t = byId[d.cur];
+					front.classList.toggle('is-new', isNewIn(t, i.week));
 					front.innerHTML =
-						'<span class="t-eyebrow">' + lenses[t.lens].label + '</span><span class="t-title">' + esc(t.title) + '</span>' +
+						'<span class="t-eyebrow">' + lenses[t.lens].label + newTag(t, i.week) + '</span><span class="t-title">' + esc(t.title) + '</span>' +
 						'<span class="t-hook">' + md(t.hook) + '</span><span class="t-cta">Read the teaser →</span>';
 				}
-				coll.innerHTML = d.drawn.map((id) => '<button class="mini" data-topic="' + id + '" data-week="' + i.week + '">' + esc(byId[id].title) + '</button>').join('');
+				coll.innerHTML = d.drawn.map((id) => '<button class="mini' + (isNewIn(byId[id], i.week) ? ' is-new' : '') + '" data-topic="' + id + '" data-week="' + i.week + '">' + esc(byId[id].title) + '</button>').join('');
 			};
 			const draw = () => {
 				const remaining = list.filter((t) => !d.drawn.includes(t.id));
@@ -611,7 +659,7 @@ const latestNum = Number(latest.split('-W')[1]);
 					'<p class="ls-intro">' + lenses[i.lens].intro + '</p>' +
 					(tiles.length
 						? '<div class="tiles">' + tiles.map((t) =>
-								'<button class="tile" data-topic="' + t.id + '" data-week="' + i.week + '"><span class="t-title">' + esc(t.title) + '</span><span class="t-hook">' + md(t.hook) + '</span></button>'
+								'<button class="tile' + (isNewIn(t, i.week) ? ' is-new' : '') + '" data-topic="' + t.id + '" data-week="' + i.week + '"><span class="t-title">' + esc(t.title) + newTag(t, i.week) + '</span><span class="t-hook">' + md(t.hook) + '</span></button>'
 						  ).join('') + '</div>'
 						: '<p class="tx-empty">Nothing under this lens in week ' + weekNum(i.week) + '. Try another lens or another week.</p>');
 			};
@@ -722,6 +770,10 @@ const latestNum = Number(latest.split('-W')[1]);
 	.sh-arrow:hover { background: var(--color-hover); color: var(--color-ink); }
 	.sh-card { text-align: left; border: 1px solid var(--color-border); border-radius: 6px; background: var(--color-card); padding: 0.9rem 1rem; min-height: 10.5rem; display: flex; flex-direction: column; gap: 0.4rem; cursor: pointer; font: inherit; }
 	.sh-card .t-cta { margin-top: auto; }
+	/* subtle green for a topic that is new this week, in every form */
+	.t-new { display: inline-block; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-new); margin-left: 0.5rem; }
+	.t-new::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--color-new); margin-right: 0.3rem; vertical-align: 0.1em; }
+	.sh-card.is-new, .tile.is-new, .face--front.is-new, .mini.is-new { border-left: 3px solid var(--color-new); }
 	.sh-seen { display: flex; align-items: center; gap: 0.6rem; font-size: 0.7rem; color: var(--color-aside); margin-top: 0.6rem; }
 	.sh-bar { flex: 1; height: 3px; background: var(--color-hover); border-radius: 999px; overflow: hidden; }
 	.sh-bar span { display: block; height: 100%; background: var(--color-accent); transition: width 0.25s ease-out; }
@@ -738,10 +790,35 @@ const latestNum = Number(latest.split('-W')[1]);
 	.sky .node:focus-visible { outline: none; }
 	.sky.has-focus .node:not(.is-active):not(.is-near) { opacity: 0.35; }
 	.sky-hint { font-size: 0.72rem; color: var(--color-aside); margin: 0.4rem 0 0; }
+	/* lens as fill pattern, green for a topic that is new this week */
+	.sky .pat-bg { fill: var(--color-amber-soft); }
+	.sky .pat-ink { fill: var(--color-amber-dark); stroke: var(--color-amber-dark); stroke-width: 1.1; }
+	.sky .pat-bg--new { fill: var(--color-new-soft); }
+	.sky .pat-ink--new { fill: var(--color-new); stroke: var(--color-new); }
+	.sky .node[data-lens='ai'] circle:not(.ring) { fill: url(#sky-hatch); }
+	.sky .node[data-lens='arch'] circle:not(.ring) { fill: url(#sky-dots); }
+	.sky .node[data-new='true'] circle:not(.ring) { stroke: var(--color-new); stroke-width: 2; fill: var(--color-new-soft); }
+	.sky .node[data-new='true'][data-lens='ai'] circle:not(.ring) { fill: url(#sky-hatch-new); }
+	.sky .node[data-new='true'][data-lens='arch'] circle:not(.ring) { fill: url(#sky-dots-new); }
+	/* busy weeks: only the top LABEL_MAX carry a label, the rest show theirs on hover or focus */
+	.sky .node--quiet circle:not(.ring) { opacity: 0.8; }
+	.sky .node--quiet text { opacity: 0; transition: opacity 0.15s ease-out; }
+	.sky .node--quiet:hover text, .sky .node--quiet:focus-visible text, .sky .node--quiet.is-active text { opacity: 1; }
+	.sky-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; align-items: center; font-size: 0.7rem; color: var(--color-aside); margin: 0.3rem 0 0; }
+	.sky-legend .lg { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 1px solid var(--color-amber-dark); background: var(--color-amber-soft); vertical-align: -1px; margin-right: 0.3rem; }
+	.sky-legend .lg--ai { background: repeating-linear-gradient(45deg, var(--color-amber-dark) 0 1px, var(--color-amber-soft) 1px 3.5px); }
+	.sky-legend .lg--arch { background: radial-gradient(var(--color-amber-dark) 0.7px, var(--color-amber-soft) 0.9px) 0 0 / 3.5px 3.5px; }
+	.sky-legend .lg--new { border-color: var(--color-new); border-width: 1.5px; background: var(--color-new-soft); }
 
 	/* deck */
 	.dk { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1rem; align-items: start; }
-	@container (max-width: 480px) { .dk { grid-template-columns: minmax(0, 1fr); } .sky .node text { font-size: 17px; } }
+	@container (max-width: 480px) {
+		.dk { grid-template-columns: minmax(0, 1fr); }
+		.sky .node text { font-size: 14px; }
+		/* phone-wide: only the top few keep a label, others reveal on tap or focus */
+		.sky .node:not(.node--top) text { opacity: 0; }
+		.sky .node:not(.node--top):hover text, .sky .node:not(.node--top):focus-visible text, .sky .node:not(.node--top).is-active text { opacity: 1; }
+	}
 	/* a phone-sized card can't fit the week-bar's fixed min-width at all —
 	   let it fall back to wrapping/shrinking freely instead of overflowing */
 	@container (max-width: 480px) { .tx-week { min-width: 0; flex-wrap: wrap; flex-shrink: 1; } }

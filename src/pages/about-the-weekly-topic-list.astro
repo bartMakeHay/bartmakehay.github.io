@@ -27,8 +27,9 @@ const cards = [
 
 const viewNotes = [
 	{ label: 'Shuffle & Deck', body: "count “of N” against that week’s own set of topics; drawn cards reset whenever you switch weeks." },
-	{ label: 'Map', body: 'only shows that week’s own topics, each at its usual spot; lines only connect topics that are actually present that week.' },
+	{ label: 'Map', body: 'shows at most thirty of that week’s topics as dots, the ones that surfaced most, each at its usual spot, and labels only the ten busiest; the other dots reveal their title on hover, or on a first tap on a touch screen (a second tap opens the card); topics beyond the thirty stay in Deck and Lenses. The fill pattern says the lens, a green ring marks a topic that is new that week. Lines only connect topics that are actually present that week.' },
 	{ label: 'Lenses', body: 'shows a single line of text instead of tiles when a week is too small for a given lens.' },
+	{ label: 'New this week', body: 'a topic that surfaces for the first time is marked in green in every view: a green ring on the map, a small “new” tag on cards and tiles, and “new this week” in the teaser card. Once a topic has been seen in an earlier week, the green goes away.' },
 	{ label: 'A teaser card', body: 'reads “surfaced 3× in week 37” — and “another random topic” always stays within that same week.' },
 ];
 ---

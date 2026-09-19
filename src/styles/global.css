@@ -20,6 +20,9 @@
 	--color-amber-soft: oklch(95% 0.035 75);
 	--color-amber-dark: oklch(48% 0.09 70);
 	--color-coral: oklch(62% 0.14 40);
+	/* a topic that is new this week: a sober green next to the amber, one step muted */
+	--color-new: oklch(53% 0.10 152);
+	--color-new-soft: oklch(96% 0.03 152);
 }
 
 .prose table {

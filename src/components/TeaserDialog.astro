@@ -110,7 +110,8 @@ const topicsJson = JSON.stringify(topicsData).replace(/</g, '\\u003c');
 				link.hidden = true;
 			}
 			document.getElementById('teaser-recency').innerHTML =
-				dots(w) + ' ' + (w === 1 ? 'surfaced once' : 'surfaced ' + w + '×') + ' in week ' + weekNum(currentWeek);
+				dots(w) + ' ' + (w === 1 ? 'surfaced once' : 'surfaced ' + w + '×') + ' in week ' + weekNum(currentWeek) +
+				(!Object.keys(weeks).some((k) => k < currentWeek && weeks[k][id]) ? '<span class="t-new">new this week</span>' : '');
 			if (!dlg.open) dlg.showModal();
 		}
 
@@ -171,4 +172,5 @@ const topicsJson = JSON.stringify(topicsData).replace(/</g, '\\u003c');
 	.dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--color-line); display: inline-block; }
 	.dots i.on { background: var(--color-accent); }
 	.t-eyebrow { font-size: 0.66rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent); margin: 0; }
+	.t-new { font-size: 0.66rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-new); margin-left: 0.6rem; white-space: nowrap; }
 </style>
