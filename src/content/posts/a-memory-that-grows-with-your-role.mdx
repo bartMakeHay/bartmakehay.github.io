@@ -1,0 +1,116 @@
+---
+title: "A Memory That Grows With Your Role"
+description: "Why the coherence in your work gets lost between tools, and an open second brain that keeps it."
+date: 2026-12-25
+---
+
+import ZoomableImage from '../../components/ZoomableImage.astro';
+
+As a Product Owner or System Architect in SAFe, you make the difference by relating what was decided, what was promised and why. With that coherence at hand, you build on it instead of reconstructing it, and if you wear both hats, that pays off twice. I am building a tool for this in the open: [art-second-brain](https://github.com/makehay-be/art-second-brain).
+
+## The problem is not too little information, but too many places
+
+A decision is taken in a meeting. The follow-up sits in a mail, the work in the backlog, the reasoning on a wiki page, the time in a timesheet. Each system does its job, but none of them remembers the connection. That connection lives in your head, until it no longer does.
+
+An AI assistant does not fix this by itself. Without structure every session starts from zero, and without agreements it writes where you do not want it to. Build your own second brain and you can make it work, but it will be tailored to one person and one employer. Then exactly one person benefits. AI support like this only scales when you help others apply it too.
+
+<ZoomableImage src="/images/posts/a-memory-that-grows-with-your-role/asb-motivatie-en.svg" alt="ArchiMate motivation view: three assessments about the Product Owner or System Architect role, each leading to a goal" />
+
+<details>
+<summary>Reading notes</summary>
+
+- The role wants to find what was decided and promised. Three assessments stand in the way, and each calls for its own goal.
+
+</details>
+
+## The work itself is fragmented
+
+The same person meets, plans PIs, shapes architecture and accounts for time. Each of these processes writes to its own place.
+
+<ZoomableImage src="/images/posts/a-memory-that-grows-with-your-role/asb-werk-en.svg" alt="ArchiMate business view: four processes of one person, each writing to its own place" />
+
+<details>
+<summary>Reading notes</summary>
+
+- Four processes, four containers, and nothing that connects them.
+
+</details>
+
+## My answer: a small core, and the rest only when you ask for it
+
+art-second-brain is a set of plugins for Claude Code and GitHub Copilot, on top of a plain Obsidian vault (a vault is simply a folder of plain text files in Markdown, which Obsidian shows as linked notes; they live with you and stay readable without the app). The core sets up folders, hub notes and templates. On top of that you choose: roles (Product Owner, System Architect), a journal, meeting processing, time tracking, the PI calendar and a ledger of accounts.
+
+<ZoomableImage src="/images/posts/a-memory-that-grows-with-your-role/asb-oplossing-en.svg" alt="ArchiMate view of the solution: one module per process, all on the same small core" />
+
+<details>
+<summary>Reading notes</summary>
+
+- One module per process, all on the same core (a selection, not every module is shown).
+
+</details>
+
+<video controls preload="metadata" playsInline className="w-full" width="1280" height="720" poster="/images/posts/a-memory-that-grows-with-your-role/how-it-works-poster.jpg" aria-label="A 60-second animation: how art-second-brain connects meetings, decisions, work and time for SAFe Product Owners and System Architects.">
+  <source src="/images/posts/a-memory-that-grows-with-your-role/how-it-works.mp4" type="video/mp4" />
+</video>
+
+<details>
+<summary>Video description</summary>
+
+The animation opens with the roles on a SAFe release train and what each is responsible for. The suite supports two of them today, Product Owner and System Architect; Release Train Engineer, Scrum Master and Enterprise Architect may follow. Every role does knowledge work, but that knowledge is scattered across mail, backlog tool, wiki and timesheet. It gets one home of your own: a vault, a folder of plain notes opened in Obsidian, with projects, areas, resources and archive. You switch on only the modules you need; no connector is required. You paste rough meeting notes, your AI assistant shows a preview, and it writes only after your yes. You book time in one sentence. Meeting, decision, ADR, project, PI objective and time booking link to each other, and reviews build on those links.
+
+</details>
+
+## Five design choices carry the solution
+
+- **A fixed vault structure.** Projects, areas, resources and archive (PARA). If you already have a vault, you map your own field names instead of renaming everything.
+- **Propose first, then write.** A skill shows what it intends to do and waits for your consent. Only what you have just dictated yourself is noted right away. Setup does not overwrite existing files.
+- **A small core, modules on demand.** No journal, ledger or time tracking needed? Then you do not install them.
+- **Everything works without a connector.** Pasting or dropping a file is always enough. A connection is a convenience, not a condition. That matters in organisations where you cannot just call an API.
+- **Generic and open, as plugins.** Nothing of one employer is in it, you install it in Claude Code or in GitHub Copilot, and the code is free. A fellow PO or architect can start without rebuilding my setup. Today those are the Product Owner and the System Architect. Other roles may follow in time (Release Train Engineer, Enterprise Architect, Scrum Master), each starting from people who make the skills they built and proved in practice repeatable by opening them up.
+
+<ZoomableImage src="/images/posts/a-memory-that-grows-with-your-role/asb-keuzes-en.svg" alt="ArchiMate view of five design choices, each tied to one of the three goals" />
+
+<details>
+<summary>Reading notes</summary>
+
+- Each choice serves one of the three goals from the first view.
+
+</details>
+
+## Where it stands today
+
+| State | What |
+| --- | --- |
+| Available | core, architect role, PO role, journal, meetings, time, PI calendar, ledger, and optional connections to your calendar, backlog tool, wiki and meeting notes, to be used only where your organisation allows it and not yet tested against real services |
+| Planned | a server module for tasks that keep running when your laptop is closed |
+
+This is an early version. It works in my test sessions; others have not put it to the test yet. With GitHub Copilot, I have tried the core, the journal and the calendar connection in VS Code, not yet the other modules.
+
+## Where I want to take it
+
+The ambition is in the README, and I quote it literally:
+
+> A modular Obsidian second brain for SAFe Product Owners and System Architects, delivered as plugins for Claude Code and GitHub Copilot. Start with nothing but a clean vault structure. Add a role, a journal, meeting processing, time tracking, connectors to your backlog and wiki tools, or an always-on server only when you want them. Every integration also works by hand: no connector is ever required.
+
+The mindset behind it is that of a *work operating system*: one starting point for your working day, where routines prepare and you decide. Today that is a direction, not a feature and not a promise. The building blocks come first: modules with skills and commands that are each useful on their own.
+
+Try it, break it, and tell me what is missing: everything is in [the GitHub repository](https://github.com/makehay-be/art-second-brain). The [how-to guide](https://github.com/makehay-be/art-second-brain/blob/main/docs/how-to.md) shows both side by side and takes you from installing to a normal week. The code is open (GPL-3.0-or-later), and what the plugins put in your vault is yours to use freely.
+
+**Claude Code**: run these two commands in your vault folder.
+
+```sh
+claude plugin marketplace add makehay-be/art-second-brain
+claude plugin install asb-core@art-second-brain --scope local
+```
+
+**GitHub Copilot in VS Code**: first get the repository.
+
+```sh
+git clone https://github.com/makehay-be/art-second-brain.git
+```
+
+Then run *Install Plugin from Source* from the command palette and choose the folder `art-second-brain/plugins/asb-core`. In the chat, choose **Copilot** (not Local) and **Interactive**.
+
+Then, in either one, type `/asb-core:setup` in the chat.
+
+*You need Claude Code or VS Code with GitHub Copilot, plus Python 3.10 or newer and Obsidian. SAFe is a registered trademark of Scaled Agile, Inc.; this project is not affiliated with it.*
